@@ -1,6 +1,6 @@
 const invitationPath = "/invitation/";
 const pagesOrigin = new URL("https://onoff-co.github.io/onoff-introduction/");
-const assetPath = /^(?:assets|css|js)\/[a-z0-9_.\-/]+$/i;
+const assetPath = /^(?:assets|css|js)\/(?:[a-z0-9_.\-/]|%20|%[89a-f][0-9a-f])+$/i;
 const forwardedAssetHeaders = ["range", "if-range", "if-modified-since", "if-none-match"];
 
 function serveInvitationHtml(response) {

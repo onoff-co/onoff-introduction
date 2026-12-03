@@ -107,6 +107,38 @@
   text-align: center;
 }
 
+.letter__music-toggle {
+  position: absolute;
+  inset-block-start: clamp(1rem, 3vw, 2.5rem);
+  inset-inline-end: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--letter-line);
+  background: var(--letter-paper);
+  color: var(--letter-ink);
+  cursor: pointer;
+}
+
+.letter__music-icon {
+  position: relative;
+  font: 1.5rem / 1 Arial, sans-serif;
+}
+
+.letter__music-toggle[aria-pressed="false"] .letter__music-icon::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 1.125rem;
+  block-size: 2px;
+  background: currentColor;
+  translate: -50% -50%;
+  rotate: -45deg;
+  content: "";
+}
+
 .letter__logo {
   display: block;
   inline-size: clamp(5.25rem, 8vw, 7.5rem);
@@ -136,6 +168,7 @@
 }
 
 .letter__title:focus-visible,
+.letter__music-toggle:focus-visible,
 .letter__contact a:focus-visible {
   outline: 2px solid var(--letter-accent);
   outline-offset: 4px;

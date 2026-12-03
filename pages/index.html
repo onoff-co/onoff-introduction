@@ -6,8 +6,8 @@
     <meta name="description" content="온앤오프에서 보내는 짧은 편지" />
     <title>온앤오프의 편지</title>
     <link rel="stylesheet" href="../css/style.css?v=27f2b1acffc6" />
-    <link rel="stylesheet" href="../css/letter.css" />
-    <script src="../js/main.js" defer></script>
+    <link rel="stylesheet" href="../css/letter.css?v=0d893f7aa958" />
+    <script src="../js/main.js?v=8f4cdf96d556" defer></script>
     <noscript>
       <style>
         #media-stage {
@@ -106,6 +106,16 @@
             <h1 class="letter__title" id="letter-title" tabindex="-1">
               브랜드를 <em>켜는</em> 일을<br />하고 있습니다.
             </h1>
+            <button
+              class="letter__music-toggle"
+              id="letter-music-toggle"
+              type="button"
+              aria-label="배경음악"
+              aria-pressed="false"
+            >
+              <span class="letter__music-icon" aria-hidden="true">♪</span>
+            </button>
+            <audio id="letter-music" src="../assets/music/나의 구세주.m4a" preload="none"></audio>
             <div class="letter__body">
               <p>안녕하세요, 대표님. 종합광고대행사 온앤오프입니다.</p>
               <p>
