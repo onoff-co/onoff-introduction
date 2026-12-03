@@ -24,7 +24,7 @@ body {
 }
 
 .media-stage {
-  --scene-max-width: 60rem;
+  --scene-max-width: 68rem;
   --scene-vertical-space: 3.5rem;
   display: grid;
   align-items: center;

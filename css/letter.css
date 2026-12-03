@@ -21,6 +21,7 @@
 .letter-stage {
   position: relative;
   min-block-size: 100vh;
+  padding-inline: clamp(0.75rem, 2.4vw, 2.25rem);
   background: var(--letter-surround);
 }
 
@@ -61,8 +62,11 @@
 }
 
 .letter {
+  --letter-body-size: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
+  --letter-detail-size: clamp(0.9375rem, 0.9rem + 0.28vw, 1.125rem);
+  --letter-meta-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
   position: relative;
-  max-inline-size: 430px;
+  max-inline-size: 1440px;
   min-block-size: 100vh;
   margin-inline: auto;
   background: var(--letter-paper);
@@ -87,7 +91,9 @@
 .letter__paper {
   position: relative;
   z-index: 1;
-  padding: 72px 34px 64px;
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding: clamp(2.75rem, 6vw, 6rem) clamp(1.375rem, 4vw, 4.5rem) clamp(3rem, 6vw, 6rem);
 }
 
 .letter h1,
@@ -103,7 +109,7 @@
 
 .letter__logo {
   display: block;
-  inline-size: 84px;
+  inline-size: clamp(5.25rem, 8vw, 7.5rem);
   block-size: auto;
   margin-inline: auto;
   filter: brightness(0) opacity(0.88);
@@ -112,15 +118,15 @@
 .letter .letter__sender {
   margin-block-start: 16px;
   color: var(--letter-muted);
-  font-size: 11.5px;
+  font-size: var(--letter-meta-size);
   letter-spacing: 0.14em;
 }
 
 .letter .letter__title {
-  margin-block-start: 56px;
-  font-size: 23px;
+  margin-block-start: clamp(2.25rem, 4.5vw, 4rem);
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.75rem);
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.45;
   letter-spacing: -0.01em;
 }
 
@@ -138,25 +144,25 @@
 .letter__body > p {
   margin-block-start: 22px;
   color: var(--letter-copy);
-  font-size: 14.5px;
-  line-height: 2.05;
+  font-size: var(--letter-body-size);
+  line-height: 1.95;
 }
 
 .letter__body > p:first-child {
-  margin-block-start: 34px;
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .letter__section {
-  margin-block-start: 58px;
-  padding-block-start: 46px;
+  margin-block-start: clamp(2.25rem, 4.3vw, 4rem);
+  padding-block-start: clamp(1.75rem, 3.2vw, 3rem);
   border-block-start: 1px solid var(--letter-line);
 }
 
 .letter__section h2 {
-  margin-block-end: 26px;
+  margin-block-end: clamp(1rem, 2vw, 1.75rem);
   color: var(--letter-muted);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: var(--letter-detail-size);
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -167,8 +173,8 @@
 
 .letter__services li {
   display: flex;
-  gap: 16px;
-  padding-block: 18px;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding-block: clamp(1rem, 1.8vw, 1.5rem);
   border-block-start: 1px solid var(--letter-line);
 }
 
@@ -180,26 +186,26 @@
   flex: 0 0 18px;
   padding-block-start: 2px;
   color: var(--letter-accent);
-  font-size: 13px;
+  font-size: var(--letter-detail-size);
 }
 
 .letter__services strong {
   display: block;
-  font-size: 15.5px;
+  font-size: var(--letter-body-size);
   font-weight: 600;
 }
 
 .letter__services p {
   margin-block-start: 6px;
   color: var(--letter-copy);
-  font-size: 13.5px;
+  font-size: var(--letter-detail-size);
   line-height: 1.85;
 }
 
 .letter__section--process p {
   color: var(--letter-copy);
-  font-size: 14.5px;
-  line-height: 2.1;
+  font-size: var(--letter-body-size);
+  line-height: 1.95;
 }
 
 .letter__section--process p + p {
@@ -212,35 +218,35 @@
 }
 
 .letter__section--clients p {
-  font-size: 15px;
-  line-height: 2;
+  font-size: var(--letter-body-size);
+  line-height: 1.95;
 }
 
 .letter__footer {
-  margin-block-start: 60px;
+  margin-block-start: clamp(2.5rem, 4.3vw, 4rem);
 }
 
 .letter__signature {
   color: var(--letter-copy);
-  font-size: 14px;
+  font-size: var(--letter-detail-size);
   line-height: 1.9;
   text-align: end;
 }
 
 .letter__signature strong {
   color: var(--letter-ink);
-  font-size: 16px;
+  font-size: var(--letter-body-size);
   font-weight: 600;
 }
 
 .letter__logo--signature {
-  inline-size: 92px;
+  inline-size: clamp(5.75rem, 8vw, 7.5rem);
   margin: 14px 0 0 auto;
   opacity: 0.85;
 }
 
 .letter__contact {
-  margin-block-start: 56px;
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
 }
 
 .letter__contact a {
@@ -253,7 +259,7 @@
   padding: 17px 2px;
   border-block-start: 1px solid var(--letter-line);
   color: var(--letter-ink);
-  font-size: 15px;
+  font-size: var(--letter-body-size);
   text-decoration: none;
 }
 
@@ -263,13 +269,13 @@
 
 .letter__contact small {
   color: var(--letter-muted);
-  font-size: 13px;
+  font-size: var(--letter-detail-size);
 }
 
 .letter .letter__imprint {
-  margin-block-start: 52px;
+  margin-block-start: clamp(2rem, 3.8vw, 3.25rem);
   color: var(--letter-muted);
-  font-size: 11.5px;
+  font-size: var(--letter-meta-size);
   line-height: 1.9;
   text-align: center;
 }
