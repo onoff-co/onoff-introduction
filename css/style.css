@@ -33,6 +33,10 @@ body {
   padding: var(--scene-vertical-space) clamp(0.75rem, 3vw, 2rem);
 }
 
+.media-stage:has(> .scene--video:not([hidden])) {
+  padding-inline: clamp(0.375rem, 1.2vw, 1.5rem);
+}
+
 .media-stage--outgoing {
   position: fixed;
   inset: 0;
@@ -53,6 +57,10 @@ body {
   );
   margin-inline: auto;
   container-type: inline-size;
+}
+
+.scene--video {
+  --scene-max-width: 80rem;
 }
 
 .scene__media {
