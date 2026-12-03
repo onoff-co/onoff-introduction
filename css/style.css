@@ -57,10 +57,11 @@ body {
   );
   margin-inline: auto;
   container-type: inline-size;
+  --scene-max-width: 100rem;
 }
 
 .scene--video {
-  --scene-max-width: 80rem;
+  --scene-max-width: 100rem;
 }
 
 .scene__media {
