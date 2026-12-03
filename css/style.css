@@ -24,17 +24,13 @@ body {
 }
 
 .media-stage {
-  --scene-max-width: 68rem;
+  --scene-max-width: 100rem;
   --scene-vertical-space: 3.5rem;
   display: grid;
   align-items: center;
   min-block-size: 100vh;
   min-block-size: 100dvh;
-  padding: var(--scene-vertical-space) clamp(0.75rem, 3vw, 2rem);
-}
-
-.media-stage:has(> .scene--video:not([hidden])) {
-  padding-inline: clamp(0.375rem, 1.2vw, 1.5rem);
+  padding: var(--scene-vertical-space) clamp(0.375rem, 1.2vw, 1.5rem);
 }
 
 .media-stage--outgoing {
@@ -57,11 +53,6 @@ body {
   );
   margin-inline: auto;
   container-type: inline-size;
-  --scene-max-width: 100rem;
-}
-
-.scene--video {
-  --scene-max-width: 100rem;
 }
 
 .scene__media {
