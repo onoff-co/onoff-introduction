@@ -1,0 +1,275 @@
+@font-face {
+  font-family: "Noto Serif KR";
+  src: url("../assets/fonts/noto-serif-kr-letter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --letter-surround: #e7e1d7;
+  --letter-paper: #f7f3ec;
+  --letter-ink: #2a2724;
+  --letter-copy: #5c5750;
+  --letter-muted: #6d655a;
+  --letter-line: #ddd5c8;
+  --letter-accent: #ad420e;
+  --letter-shadow: rgb(60 45 30 / 12%);
+  --letter-font: "Noto Serif KR", Batang, AppleMyungjo, serif;
+}
+
+.letter-stage {
+  position: relative;
+  min-block-size: 100vh;
+  background: var(--letter-surround);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-stage--arriving {
+    --letter-arrival-time: 950ms;
+    animation: letter-appear var(--letter-arrival-time) ease-out both;
+  }
+
+  .letter-stage--arriving::after {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(155deg, rgb(58 34 25 / 58%), rgb(58 34 25 / 22%) 48%, transparent 88%);
+    animation: letter-gradient-clear var(--letter-arrival-time) ease-out both;
+    pointer-events: none;
+    content: "";
+  }
+
+  .letter-stage--arriving .letter__paper {
+    animation: letter-ink-appear var(--letter-arrival-time) ease-out both;
+  }
+}
+
+@keyframes letter-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes letter-gradient-clear {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes letter-ink-appear {
+  0%, 35% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.letter {
+  position: relative;
+  max-inline-size: 430px;
+  min-block-size: 100vh;
+  margin-inline: auto;
+  background: var(--letter-paper);
+  box-shadow: 0 0 40px var(--letter-shadow);
+  color-scheme: light;
+  color: var(--letter-ink);
+  font-family: var(--letter-font);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.letter::after {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/letter-grain.png");
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  content: "";
+}
+
+.letter__paper {
+  position: relative;
+  z-index: 1;
+  padding: 72px 34px 64px;
+}
+
+.letter h1,
+.letter h2,
+.letter p,
+.letter ol {
+  margin: 0;
+}
+
+.letter__header {
+  text-align: center;
+}
+
+.letter__logo {
+  display: block;
+  inline-size: 84px;
+  block-size: auto;
+  margin-inline: auto;
+  filter: brightness(0) opacity(0.88);
+}
+
+.letter .letter__sender {
+  margin-block-start: 16px;
+  color: var(--letter-muted);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+
+.letter .letter__title {
+  margin-block-start: 56px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.letter__title em {
+  color: var(--letter-accent);
+  font-style: normal;
+}
+
+.letter__title:focus-visible,
+.letter__contact a:focus-visible {
+  outline: 2px solid var(--letter-accent);
+  outline-offset: 4px;
+}
+
+.letter__body > p {
+  margin-block-start: 22px;
+  color: var(--letter-copy);
+  font-size: 14.5px;
+  line-height: 2.05;
+}
+
+.letter__body > p:first-child {
+  margin-block-start: 34px;
+}
+
+.letter__section {
+  margin-block-start: 58px;
+  padding-block-start: 46px;
+  border-block-start: 1px solid var(--letter-line);
+}
+
+.letter__section h2 {
+  margin-block-end: 26px;
+  color: var(--letter-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.letter__services {
+  padding: 0;
+  list-style: none;
+}
+
+.letter__services li {
+  display: flex;
+  gap: 16px;
+  padding-block: 18px;
+  border-block-start: 1px solid var(--letter-line);
+}
+
+.letter__services li:last-child {
+  border-block-end: 1px solid var(--letter-line);
+}
+
+.letter__number {
+  flex: 0 0 18px;
+  padding-block-start: 2px;
+  color: var(--letter-accent);
+  font-size: 13px;
+}
+
+.letter__services strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.letter__services p {
+  margin-block-start: 6px;
+  color: var(--letter-copy);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.letter__section--process p {
+  color: var(--letter-copy);
+  font-size: 14.5px;
+  line-height: 2.1;
+}
+
+.letter__section--process p + p {
+  margin-block-start: 16px;
+}
+
+.letter__section--process strong {
+  color: var(--letter-ink);
+  font-weight: 600;
+}
+
+.letter__section--clients p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.letter__footer {
+  margin-block-start: 60px;
+}
+
+.letter__signature {
+  color: var(--letter-copy);
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: end;
+}
+
+.letter__signature strong {
+  color: var(--letter-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.letter__logo--signature {
+  inline-size: 92px;
+  margin: 14px 0 0 auto;
+  opacity: 0.85;
+}
+
+.letter__contact {
+  margin-block-start: 56px;
+}
+
+.letter__contact a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  min-block-size: 44px;
+  padding: 17px 2px;
+  border-block-start: 1px solid var(--letter-line);
+  color: var(--letter-ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.letter__contact a:last-child {
+  border-block-end: 1px solid var(--letter-line);
+}
+
+.letter__contact small {
+  color: var(--letter-muted);
+  font-size: 13px;
+}
+
+.letter .letter__imprint {
+  margin-block-start: 52px;
+  color: var(--letter-muted);
+  font-size: 11.5px;
+  line-height: 1.9;
+  text-align: center;
+}

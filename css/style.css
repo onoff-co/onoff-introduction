@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  --background: #3a2219;
+  --on-background: #f7ecdb;
+  --envelope-ink: #4d3526;
+  --accent: #8b402a;
+  --focus: #f5cf9e;
+  --sans: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--on-background);
+  font-family: var(--sans);
+}
+
+.media-stage {
+  --scene-max-width: 60rem;
+  --scene-vertical-space: 3.5rem;
+  display: grid;
+  align-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: var(--scene-vertical-space) clamp(0.75rem, 3vw, 2rem);
+}
+
+.media-stage--outgoing {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.media-stage--outgoing .action {
+  visibility: hidden;
+}
+
+.scene {
+  position: relative;
+  inline-size: min(100%, var(--scene-max-width));
+  inline-size: min(
+    100%,
+    var(--scene-max-width),
+    max(12rem, calc((100dvh - 2 * var(--scene-vertical-space)) * 16 / 9))
+  );
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.scene__media {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.action {
+  min-block-size: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid transparent;
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.envelope-copy {
+  position: absolute;
+  inset-block-start: 26%;
+  inset-inline: 12%;
+  translate: 0 -50%;
+  margin: 0;
+  color: var(--envelope-ink);
+  font-size: clamp(0.8125rem, 1.3cqi, 1.375rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.envelope-touch {
+  position: absolute;
+  inset-block-start: 42%;
+  inset-block-end: 30.5%;
+  inset-inline-start: 49%;
+  translate: -50% 0;
+  display: grid;
+  place-items: end center;
+  min-block-size: 2.75rem;
+  min-inline-size: max(2.75rem, 12cqi);
+  padding: 0 0.625rem;
+  border: 0;
+  background: transparent;
+  color: var(--envelope-ink);
+  font:
+    700 clamp(0.625rem, 0.95cqi, 1rem) / 1.2 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.envelope-touch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.action--text {
+  position: absolute;
+  inset-block-start: calc(100% + 0.375rem);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  background: var(--background);
+  color: var(--on-background);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
