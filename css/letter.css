@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: "Noto Serif KR";
   src: url("../assets/fonts/noto-serif-kr-letter.woff2") format("woff2");
   font-weight: 400 700;
@@ -6,82 +6,19 @@
   font-display: swap;
 }
 
-:root {
-  --letter-surround: #e7e1d7;
-  --letter-paper: #f7f3ec;
-  --letter-ink: #2a2724;
-  --letter-copy: #5c5750;
-  --letter-muted: #6d655a;
-  --letter-line: #ddd5c8;
-  --letter-accent: #ad420e;
-  --letter-shadow: rgb(60 45 30 / 12%);
-  --letter-font: "Noto Serif KR", Batang, AppleMyungjo, serif;
-}
-
 .letter-stage {
   position: relative;
-  min-block-size: 100vh;
-  padding-inline: clamp(0.75rem, 2.4vw, 2.25rem);
-  background: var(--letter-surround);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .letter-stage--arriving {
-    --letter-arrival-time: 950ms;
-    animation: letter-appear var(--letter-arrival-time) ease-out both;
-  }
-
-  .letter-stage--arriving::after {
-    position: fixed;
-    z-index: 2;
-    inset: 0;
-    background: linear-gradient(155deg, rgb(58 34 25 / 58%), rgb(58 34 25 / 22%) 48%, transparent 88%);
-    animation: letter-gradient-clear var(--letter-arrival-time) ease-out both;
-    pointer-events: none;
-    content: "";
-  }
-
-  .letter-stage--arriving .letter__paper {
-    animation: letter-ink-appear var(--letter-arrival-time) ease-out both;
-  }
-}
-
-@keyframes letter-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes letter-gradient-clear {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes letter-ink-appear {
-  0%, 35% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-.letter {
-  --letter-body-size: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
-  --letter-detail-size: clamp(0.9375rem, 0.9rem + 0.28vw, 1.125rem);
-  --letter-meta-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
-  position: relative;
-  max-inline-size: 1440px;
+  max-width: var(--letter-width);
   min-block-size: 100vh;
   margin-inline: auto;
-  background: var(--letter-paper);
-  box-shadow: 0 0 40px var(--letter-shadow);
-  color-scheme: light;
-  color: var(--letter-ink);
-  font-family: var(--letter-font);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  background: var(--paper);
+  box-shadow: 0 0 40px rgb(60 45 30 / 12%);
 }
 
-.letter::after {
+.letter-stage::after {
   position: absolute;
   inset: 0;
-  background: url("../assets/images/letter-grain.png");
+  background-image: var(--grain);
   opacity: 0.45;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -90,225 +27,230 @@
 
 .letter__paper {
   position: relative;
-  z-index: 1;
-  max-inline-size: 60rem;
-  margin-inline: auto;
-  padding: clamp(2.75rem, 6vw, 6rem) clamp(1.375rem, 4vw, 4.5rem) clamp(3rem, 6vw, 6rem);
-}
-
-.letter h1,
-.letter h2,
-.letter p,
-.letter ol {
-  margin: 0;
+  padding: 72px clamp(24px, 8vw, 34px) 64px;
 }
 
 .letter__header {
   text-align: center;
 }
 
-.letter__music-toggle {
-  position: absolute;
-  inset-block-start: clamp(1rem, 3vw, 2.5rem);
-  inset-inline-end: clamp(1rem, 3vw, 2.5rem);
-  display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--letter-line);
-  background: var(--letter-paper);
-  color: var(--letter-ink);
-  cursor: pointer;
-}
-
-.letter__music-icon {
-  position: relative;
-  font: 1.5rem / 1 Arial, sans-serif;
-}
-
-.letter__music-toggle[aria-pressed="false"] .letter__music-icon::after {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 1.125rem;
-  block-size: 2px;
-  background: currentColor;
-  translate: -50% -50%;
-  rotate: -45deg;
-  content: "";
-}
-
 .letter__logo {
   display: block;
-  inline-size: clamp(5.25rem, 8vw, 7.5rem);
-  block-size: auto;
+  width: 84px;
+  height: 38px;
   margin-inline: auto;
-  filter: brightness(0) opacity(0.88);
+  background: var(--ink);
+  mask: var(--logo) center / contain no-repeat;
 }
 
-.letter .letter__sender {
-  margin-block-start: 16px;
-  color: var(--letter-muted);
-  font-size: var(--letter-meta-size);
+.letter__sender {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
   letter-spacing: 0.14em;
 }
 
-.letter .letter__title {
-  margin-block-start: clamp(2.25rem, 4.5vw, 4rem);
-  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.75rem);
+.letter__title {
+  margin: 56px 0 0;
+  font-size: 23px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 
 .letter__title em {
-  color: var(--letter-accent);
+  color: var(--accent);
   font-style: normal;
 }
 
-.letter__title:focus-visible,
-.letter__music-toggle:focus-visible,
-.letter__contact a:focus-visible {
-  outline: 2px solid var(--letter-accent);
-  outline-offset: 4px;
+.letter__body {
+  color: var(--copy);
+  font-size: 14.5px;
+  line-height: 2.05;
 }
 
 .letter__body > p {
-  margin-block-start: 22px;
-  color: var(--letter-copy);
-  font-size: var(--letter-body-size);
-  line-height: 1.95;
+  margin: 22px 0 0;
 }
 
 .letter__body > p:first-child {
-  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  margin-block-start: 34px;
 }
 
 .letter__section {
-  margin-block-start: clamp(2.25rem, 4.3vw, 4rem);
-  padding-block-start: clamp(1.75rem, 3.2vw, 3rem);
-  border-block-start: 1px solid var(--letter-line);
+  margin-block-start: 58px;
+  padding-block-start: 46px;
+  border-block-start: 1px solid var(--line);
 }
 
 .letter__section h2 {
-  margin-block-end: clamp(1rem, 2vw, 1.75rem);
-  color: var(--letter-muted);
-  font-size: var(--letter-detail-size);
-  font-weight: 600;
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: normal;
   letter-spacing: 0.04em;
 }
 
 .letter__services {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .letter__services li {
   display: flex;
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
-  padding-block: clamp(1rem, 1.8vw, 1.5rem);
-  border-block-start: 1px solid var(--letter-line);
+  gap: 16px;
+  padding-block: 18px;
+  border-block-start: 1px solid var(--line);
+  line-height: normal;
 }
 
-.letter__services li:last-child {
-  border-block-end: 1px solid var(--letter-line);
+.letter__services li:last-child,
+.letter__contact a:last-child {
+  border-block-end: 1px solid var(--line);
 }
 
 .letter__number {
-  flex: 0 0 18px;
+  min-width: 18px;
   padding-block-start: 2px;
-  color: var(--letter-accent);
-  font-size: var(--letter-detail-size);
+  color: var(--accent);
+  font-size: 13px;
 }
 
 .letter__services strong {
   display: block;
-  font-size: var(--letter-body-size);
+  color: var(--ink);
+  font-size: 15.5px;
   font-weight: 600;
 }
 
 .letter__services p {
-  margin-block-start: 6px;
-  color: var(--letter-copy);
-  font-size: var(--letter-detail-size);
+  margin: 6px 0 0;
+  font-size: 13.5px;
   line-height: 1.85;
 }
 
 .letter__section--process p {
-  color: var(--letter-copy);
-  font-size: var(--letter-body-size);
-  line-height: 1.95;
+  margin: 0;
+  line-height: 2.1;
 }
 
 .letter__section--process p + p {
   margin-block-start: 16px;
 }
 
-.letter__section--process strong {
-  color: var(--letter-ink);
+.letter__section--process strong,
+.letter__signature strong {
+  color: var(--ink);
   font-weight: 600;
 }
 
 .letter__section--clients p {
-  font-size: var(--letter-body-size);
-  line-height: 1.95;
-}
-
-.letter__footer {
-  margin-block-start: clamp(2.5rem, 4.3vw, 4rem);
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 2;
 }
 
 .letter__signature {
-  color: var(--letter-copy);
-  font-size: var(--letter-detail-size);
+  margin: 60px 0 0;
+  color: var(--copy);
+  font-size: 14px;
   line-height: 1.9;
   text-align: end;
 }
 
 .letter__signature strong {
-  color: var(--letter-ink);
-  font-size: var(--letter-body-size);
-  font-weight: 600;
+  font-size: 16px;
 }
 
 .letter__logo--signature {
-  inline-size: clamp(5.75rem, 8vw, 7.5rem);
+  width: 92px;
+  height: 41px;
   margin: 14px 0 0 auto;
   opacity: 0.85;
 }
 
 .letter__contact {
-  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  margin-block-start: 56px;
 }
 
 .letter__contact a {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 4px 12px;
-  min-block-size: 44px;
+  gap: 8px;
   padding: 17px 2px;
-  border-block-start: 1px solid var(--letter-line);
-  color: var(--letter-ink);
-  font-size: var(--letter-body-size);
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 15px;
   text-decoration: none;
 }
 
-.letter__contact a:last-child {
-  border-block-end: 1px solid var(--letter-line);
-}
-
 .letter__contact small {
-  color: var(--letter-muted);
-  font-size: var(--letter-detail-size);
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.letter .letter__imprint {
-  margin-block-start: clamp(2rem, 3.8vw, 3.25rem);
-  color: var(--letter-muted);
-  font-size: var(--letter-meta-size);
+.letter__imprint {
+  margin: 52px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
   line-height: 1.9;
   text-align: center;
+}
+
+.letter__reveal {
+  transition: opacity 1.2s ease;
+}
+
+.letter__reveal--pending:not(:focus-visible):not(:focus-within) {
+  opacity: 0;
+}
+
+.letter__music-toggle {
+  position: fixed;
+  z-index: 3;
+  top: 16px;
+  right: max(16px, calc((100% - var(--letter-width)) / 2 + 16px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2.5px;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 12px;
+  border: 1px solid #d9d0c2;
+  border-radius: 50%;
+  background: rgb(247 243 236 / 90%);
+  box-shadow: 0 2px 8px rgb(60 45 30 / 12%);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.letter__music-toggle span {
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.letter__music-toggle[aria-pressed="true"] span {
+  height: 8px;
+  background: var(--copy);
+  animation: sound-level 1.1s ease-in-out infinite;
+}
+
+.letter__music-toggle[aria-pressed="true"] span:nth-child(2) {
+  animation-delay: -0.35s;
+}
+
+.letter__music-toggle[aria-pressed="true"] span:nth-child(3) {
+  animation-delay: -0.7s;
+}
+
+@keyframes sound-level {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
 }
